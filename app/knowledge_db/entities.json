@@ -1,0 +1,1559 @@
+{
+ "gas_field": [
+  {
+   "id": 1,
+   "name": "Begumganj",
+   "name_bn": "বেগমগঞ্জ",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 2,
+   "name": "Shahbazpur",
+   "name_bn": "শাহবাজপুর",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 3,
+   "name": "Semutang",
+   "name_bn": "সেমুতাং",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 4,
+   "name": "Salda Nadi",
+   "name_bn": "সালদা নদী",
+   "aliases": [
+    "salda",
+    "salda nadi"
+   ],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 5,
+   "name": "Sundalpur",
+   "name_bn": "সুন্দলপুর",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 6,
+   "name": "Fenchuganj",
+   "name_bn": "ফেঞ্চুগঞ্জ",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 7,
+   "name": "Srikail",
+   "name_bn": "শ্রীকাইল",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 8,
+   "name": "Rupganj",
+   "name_bn": "রূপগঞ্জ",
+   "aliases": [],
+   "org_id": 9,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 9,
+   "name": "Meghna",
+   "name_bn": "মেঘনা",
+   "aliases": [],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 10,
+   "name": "Narshingdi",
+   "name_bn": "নরসিংদী",
+   "aliases": [
+    "narsingdi"
+   ],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 11,
+   "name": "Kamta",
+   "name_bn": "কামতা",
+   "aliases": [],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 12,
+   "name": "Habiganj",
+   "name_bn": "হবিগঞ্জ",
+   "aliases": [
+    "habigonj"
+   ],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 13,
+   "name": "Bakharabad",
+   "name_bn": "বাখরাবাদ",
+   "aliases": [
+    "bakhrabad"
+   ],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 14,
+   "name": "Titas",
+   "name_bn": "তিতাস",
+   "aliases": [
+    "titas gas field",
+    "তিতাস গ্যাসক্ষেত্র",
+    "তিতাস গ্যাস"
+   ],
+   "org_id": 10,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 15,
+   "name": "Kailashtilla",
+   "name_bn": "কৈলাসটিলা",
+   "aliases": [
+    "kailashtila",
+    "kailastila"
+   ],
+   "org_id": 11,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 16,
+   "name": "Sylhet",
+   "name_bn": "সিলেট গ্যাসক্ষেত্র",
+   "aliases": [
+    "sylhet gas field"
+   ],
+   "org_id": 11,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 17,
+   "name": "Rashidpur",
+   "name_bn": "রশিদপুর",
+   "aliases": [],
+   "org_id": 11,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 18,
+   "name": "Chattak",
+   "name_bn": "ছাতক",
+   "aliases": [
+    "chhatak"
+   ],
+   "org_id": 11,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 19,
+   "name": "Beanibazar",
+   "name_bn": "বিয়ানীবাজার",
+   "aliases": [
+    "beani bazar"
+   ],
+   "org_id": 11,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 20,
+   "name": "Bangura",
+   "name_bn": "বাঙ্গুরা",
+   "aliases": [],
+   "org_id": 29,
+   "gas_cat": "IOC"
+  },
+  {
+   "id": 21,
+   "name": "Bibiyana",
+   "name_bn": "বিবিয়ানা",
+   "aliases": [
+    "bibiana",
+    "bibiyana gas field",
+    "বিবিয়ানা গ্যাসক্ষেত্র"
+   ],
+   "org_id": 30,
+   "gas_cat": "IOC"
+  },
+  {
+   "id": 22,
+   "name": "Moulavi Bazar",
+   "name_bn": "মৌলভীবাজার",
+   "aliases": [
+    "moulvibazar",
+    "maulavi bazar"
+   ],
+   "org_id": 30,
+   "gas_cat": "IOC"
+  },
+  {
+   "id": 23,
+   "name": "Jalalabad",
+   "name_bn": "জালালাবাদ",
+   "aliases": [],
+   "org_id": 30,
+   "gas_cat": "IOC"
+  },
+  {
+   "id": 24,
+   "name": "Feni",
+   "name_bn": "ফেনী",
+   "aliases": [],
+   "org_id": 33,
+   "gas_cat": "NOC"
+  },
+  {
+   "id": 27,
+   "name": "Bhola",
+   "name_bn": "ভোলা",
+   "aliases": [],
+   "org_id": 18,
+   "gas_cat": "NOC"
+  }
+ ],
+ "gas_cat": [
+  {
+   "id": "NOC",
+   "name": "NOC",
+   "name_bn": "এনওসি",
+   "aliases": [
+    "national oil company",
+    "noc gas",
+    "জাতীয় কোম্পানি"
+   ]
+  },
+  {
+   "id": "IOC",
+   "name": "IOC",
+   "name_bn": "আইওসি",
+   "aliases": [
+    "international oil company",
+    "ioc gas",
+    "আন্তর্জাতিক কোম্পানি"
+   ]
+  },
+  {
+   "id": "LNG",
+   "name": "LNG",
+   "name_bn": "এলএনজি",
+   "aliases": [
+    "imported gas",
+    "re-gasified lng",
+    "আমদানিকৃত গ্যাস"
+   ]
+  }
+ ],
+ "depot": [
+  {
+   "id": 1,
+   "ids": [
+    1,
+    22,
+    49,
+    60,
+    62
+   ],
+   "name": "Main Installation",
+   "name_bn": null,
+   "aliases": [
+    "main installation depot"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    27,
+    28
+   ]
+  },
+  {
+   "id": 2,
+   "ids": [
+    2
+   ],
+   "name": "Hazrat Shahjalal International Airport",
+   "name_bn": null,
+   "aliases": [
+    "hazrat shahjalal international airport depot"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 3,
+   "ids": [
+    3,
+    39
+   ],
+   "name": "Godenail",
+   "name_bn": "গোদনাইল",
+   "aliases": [
+    "godnail",
+    "godenail depot",
+    "godenail depot",
+    "গোদনাইল ডিপো"
+   ],
+   "org_ids": [
+    23,
+    25
+   ]
+  },
+  {
+   "id": 4,
+   "ids": [
+    4,
+    24,
+    41,
+    65
+   ],
+   "name": "Daulatpur",
+   "name_bn": "দৌলতপুর",
+   "aliases": [
+    "doulatpur",
+    "daulatpur depot",
+    "daulatpur depot",
+    "দৌলতপুর ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 5,
+   "ids": [
+    5,
+    25,
+    42,
+    66
+   ],
+   "name": "Bhaghabari",
+   "name_bn": "বাঘাবাড়ী",
+   "aliases": [
+    "bhaghabari",
+    "baghabari ghat",
+    "বাঘাবাড়ি",
+    "baghabari depot",
+    "বাঘাবাড়ী ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 6,
+   "ids": [
+    6,
+    29,
+    45,
+    69
+   ],
+   "name": "Chandpur",
+   "name_bn": "চাঁদপুর",
+   "aliases": [
+    "chandpur depot",
+    "চাঁদপুর ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 7,
+   "ids": [
+    7,
+    26,
+    51,
+    71
+   ],
+   "name": "Parbatipur",
+   "name_bn": "পার্বতীপুর",
+   "aliases": [
+    "parbatipur depot",
+    "পার্বতীপুর ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 8,
+   "ids": [
+    8,
+    31,
+    54,
+    77
+   ],
+   "name": "Natore",
+   "name_bn": "নাটোর",
+   "aliases": [
+    "natore depot",
+    "নাটোর ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 9,
+   "ids": [
+    9,
+    30,
+    78
+   ],
+   "name": "Rajshahi",
+   "name_bn": "রাজশাহী",
+   "aliases": [
+    "rajshahi depot",
+    "রাজশাহী ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    28
+   ]
+  },
+  {
+   "id": 10,
+   "ids": [
+    10,
+    37,
+    44,
+    73
+   ],
+   "name": "Jhalakathi",
+   "name_bn": "ঝালকাঠি",
+   "aliases": [
+    "jhalokathi",
+    "jhalakathi depot",
+    "ঝালকাঠি ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 11,
+   "ids": [
+    11,
+    36,
+    43,
+    70
+   ],
+   "name": "Barisal",
+   "name_bn": "বরিশাল",
+   "aliases": [
+    "barishal",
+    "barisal depot",
+    "বরিশাল ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 12,
+   "ids": [
+    12,
+    33,
+    67
+   ],
+   "name": "Sylhet",
+   "name_bn": "সিলেট",
+   "aliases": [
+    "sylhet depot",
+    "সিলেট ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    28
+   ]
+  },
+  {
+   "id": 13,
+   "ids": [
+    13,
+    34,
+    52,
+    68
+   ],
+   "name": "Sreemangal",
+   "name_bn": "শ্রীমঙ্গল",
+   "aliases": [
+    "sreemongal",
+    "sreemangal depot",
+    "শ্রীমঙ্গল ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 14,
+   "ids": [
+    14
+   ],
+   "name": "Brahmanbaria",
+   "name_bn": "ব্রাহ্মণবাড়িয়া",
+   "aliases": [
+    "brahmanbaria depot",
+    "ব্রাহ্মণবাড়িয়া ডিপো"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 15,
+   "ids": [
+    15
+   ],
+   "name": "Ashuganj",
+   "name_bn": "আশুগঞ্জ",
+   "aliases": [
+    "ashuganj depot",
+    "আশুগঞ্জ ডিপো"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 16,
+   "ids": [
+    16,
+    32,
+    46,
+    72
+   ],
+   "name": "Bhairab",
+   "name_bn": "ভৈরব",
+   "aliases": [
+    "bhairab depot",
+    "ভৈরব ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 17,
+   "ids": [
+    17,
+    27,
+    53,
+    76
+   ],
+   "name": "Rangpur",
+   "name_bn": "রংপুর",
+   "aliases": [
+    "rangpur depot",
+    "রংপুর ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 18,
+   "ids": [
+    18,
+    38,
+    48,
+    61
+   ],
+   "name": "Mongla Oil Installation",
+   "name_bn": "মংলা",
+   "aliases": [
+    "mongla",
+    "mongla oil installation depot",
+    "মংলা ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 19,
+   "ids": [
+    19
+   ],
+   "name": "Shah Amanat International Airport",
+   "name_bn": null,
+   "aliases": [
+    "shah amanat international airport depot"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 20,
+   "ids": [
+    20
+   ],
+   "name": "Osmani International Airport",
+   "name_bn": null,
+   "aliases": [
+    "osmani international airport depot"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 21,
+   "ids": [
+    21
+   ],
+   "name": "Cox's Bazar International Airport",
+   "name_bn": null,
+   "aliases": [
+    "cox's bazar international airport depot"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 23,
+   "ids": [
+    23,
+    40,
+    64
+   ],
+   "name": "Fatullah",
+   "name_bn": "ফতুল্লা",
+   "aliases": [
+    "fatulla",
+    "fatullah depot",
+    "ফতুল্লা ডিপো"
+   ],
+   "org_ids": [
+    24,
+    25,
+    28
+   ]
+  },
+  {
+   "id": 28,
+   "ids": [
+    28,
+    47
+   ],
+   "name": "Chilmari Barge",
+   "name_bn": null,
+   "aliases": [
+    "chilmari barge depot"
+   ],
+   "org_ids": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": 35,
+   "ids": [
+    35,
+    74
+   ],
+   "name": "Sachna Bazar Barge",
+   "name_bn": null,
+   "aliases": [
+    "sachna bazar barge depot"
+   ],
+   "org_ids": [
+    24,
+    28
+   ]
+  },
+  {
+   "id": 50,
+   "ids": [
+    50
+   ],
+   "name": "EPOL",
+   "name_bn": null,
+   "aliases": [
+    "epol depot"
+   ],
+   "org_ids": [
+    25
+   ]
+  },
+  {
+   "id": 55,
+   "ids": [
+    55
+   ],
+   "name": "Haryana",
+   "name_bn": null,
+   "aliases": [
+    "haryana depot"
+   ],
+   "org_ids": [
+    25
+   ]
+  },
+  {
+   "id": 56,
+   "ids": [
+    56
+   ],
+   "name": "Mogla Bazar",
+   "name_bn": null,
+   "aliases": [
+    "mongla bazar depot"
+   ],
+   "org_ids": [
+    25
+   ]
+  },
+  {
+   "id": 57,
+   "ids": [
+    57
+   ],
+   "name": "Kurmitola Aviation",
+   "name_bn": null,
+   "aliases": [
+    "kurmitola aviation depot"
+   ],
+   "org_ids": [
+    23
+   ]
+  },
+  {
+   "id": 58,
+   "ids": [
+    58
+   ],
+   "name": "Refinery",
+   "name_bn": "রিফাইনারি",
+   "aliases": [
+    "eastern refinery",
+    "refinery depot",
+    "রিফাইনারি ডিপো"
+   ],
+   "org_ids": [
+    22
+   ]
+  },
+  {
+   "id": 59,
+   "ids": [
+    59
+   ],
+   "name": "LPGL",
+   "name_bn": null,
+   "aliases": [
+    "lpgl depot"
+   ],
+   "org_ids": [
+    26
+   ]
+  },
+  {
+   "id": 75,
+   "ids": [
+    75
+   ],
+   "name": "Chilmari",
+   "name_bn": "চিলমারী",
+   "aliases": [
+    "chilmari barge",
+    "chilmari depot",
+    "চিলমারী ডিপো"
+   ],
+   "org_ids": [
+    28
+   ]
+  },
+  {
+   "id": 80,
+   "ids": [
+    80,
+    83,
+    85
+   ],
+   "name": "Cumilla",
+   "name_bn": "কুমিল্লা",
+   "aliases": [
+    "comilla",
+    "cumilla depot",
+    "কুমিল্লা ডিপো"
+   ],
+   "org_ids": [
+    23,
+    24,
+    25
+   ]
+  }
+ ],
+ "oil_product": [
+  {
+   "id": 1,
+   "name": "ALC",
+   "name_bn": null,
+   "group": "ALC",
+   "aliases": []
+  },
+  {
+   "id": 2,
+   "name": "MURBAN",
+   "name_bn": null,
+   "group": "MURBAN",
+   "aliases": []
+  },
+  {
+   "id": 3,
+   "name": "CONDENSATE",
+   "name_bn": "কনডেনসেট",
+   "group": "CONDENSATE",
+   "aliases": []
+  },
+  {
+   "id": 4,
+   "name": "LPG",
+   "name_bn": "এলপিজি",
+   "group": "LPG",
+   "aliases": [
+    "liquefied petroleum gas",
+    "এলপি গ্যাস"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "NAPHTHA",
+   "name_bn": "ন্যাফথা",
+   "group": "NAPHTHA",
+   "aliases": [
+    "nafta"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "SBPS",
+   "name_bn": null,
+   "group": "SBPS",
+   "aliases": []
+  },
+  {
+   "id": 7,
+   "name": "Marine Fuel",
+   "name_bn": "মেরিন ফুয়েল",
+   "group": "Marine Fuel",
+   "aliases": [
+    "bunker fuel",
+    "bunker"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "HOBC",
+   "name_bn": null,
+   "group": "HOBC",
+   "aliases": [
+    "high octane blending component"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "MTT",
+   "name_bn": null,
+   "group": "MTT",
+   "aliases": []
+  },
+  {
+   "id": 10,
+   "name": "JET A-1",
+   "name_bn": "জেট এ-১",
+   "group": "JET A-1",
+   "aliases": [
+    "jet",
+    "jet fuel",
+    "aviation fuel",
+    "জেট ফুয়েল"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "SKO",
+   "name_bn": null,
+   "group": "Kerosene",
+   "aliases": [
+    "superior kerosene oil"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "HSD",
+   "name_bn": null,
+   "group": "Diesel",
+   "aliases": [
+    "high speed diesel"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "JBO",
+   "name_bn": null,
+   "group": "JBO",
+   "aliases": []
+  },
+  {
+   "id": 14,
+   "name": "LDO",
+   "name_bn": null,
+   "group": "LDO",
+   "aliases": [
+    "light diesel oil"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Lube",
+   "name_bn": "লুব অয়েল",
+   "group": "Lube",
+   "aliases": [
+    "lube oil",
+    "lubricant"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "BITUMEN",
+   "name_bn": "বিটুমিন",
+   "group": "BITUMEN",
+   "aliases": [
+    "asphalt"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Octane",
+   "name_bn": "অকটেন",
+   "group": "Octane",
+   "aliases": [
+    "octane petrol",
+    "অকটেন তেল"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Petrol",
+   "name_bn": "পেট্রোল",
+   "group": "Petrol",
+   "aliases": [
+    "motor spirit",
+    "mogas",
+    "পেট্রল"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Diesel",
+   "name_bn": "ডিজেল",
+   "group": "Diesel",
+   "aliases": [
+    "diesel oil",
+    "ডিজেল তেল"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Kerosene",
+   "name_bn": "কেরোসিন",
+   "group": "Kerosene",
+   "aliases": [
+    "kerosine",
+    "কেরোসিন তেল"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Furnace Oil",
+   "name_bn": "ফার্নেস অয়েল",
+   "group": "Furnace Oil",
+   "aliases": [
+    "furnace",
+    "fo",
+    "ফার্নেস তেল"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "SBP",
+   "name_bn": null,
+   "group": "SBP",
+   "aliases": []
+  },
+  {
+   "id": 24,
+   "name": "LDO (RF)",
+   "name_bn": null,
+   "group": "LDO (RF)",
+   "aliases": []
+  },
+  {
+   "id": 25,
+   "name": "Farnesh Oil (RF)",
+   "name_bn": null,
+   "group": "Furnace Oil",
+   "aliases": [
+    "farnesh oil",
+    "furnace oil rf"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "RCO (ABP)",
+   "name_bn": null,
+   "group": "RCO (ABP)",
+   "aliases": []
+  },
+  {
+   "id": 27,
+   "name": "RCO (VB)",
+   "name_bn": null,
+   "group": "RCO (VB)",
+   "aliases": []
+  },
+  {
+   "id": 28,
+   "name": "Semi-Naptha",
+   "name_bn": null,
+   "group": "Semi-Naptha",
+   "aliases": []
+  },
+  {
+   "id": 29,
+   "name": "Semi-Petrol",
+   "name_bn": null,
+   "group": "Semi-Petrol",
+   "aliases": []
+  },
+  {
+   "id": 31,
+   "name": "CRUDE (Murban)",
+   "name_bn": null,
+   "group": "CRUDE (Murban)",
+   "aliases": []
+  },
+  {
+   "id": 32,
+   "name": "CRUDE(Arab Light)",
+   "name_bn": null,
+   "group": "CRUDE(Arab Light)",
+   "aliases": []
+  },
+  {
+   "id": 33,
+   "name": "CRUDE(Bituminous)",
+   "name_bn": null,
+   "group": "CRUDE(Bituminous)",
+   "aliases": []
+  },
+  {
+   "id": 34,
+   "name": "NGC",
+   "name_bn": null,
+   "group": "NGC",
+   "aliases": []
+  }
+ ],
+ "organization": [
+  {
+   "id": 1,
+   "name": "Petrobangla",
+   "name_bn": "পেট্রোবাংলা",
+   "aliases": []
+  },
+  {
+   "id": 2,
+   "name": "BPC",
+   "name_bn": "বিপিসি",
+   "aliases": [
+    "Bangladesh Petroleum Corporation (BPC)"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "GSB",
+   "name_bn": "জিএসবি",
+   "aliases": [
+    "Geological Survey of Bangladesh (GSB)"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "BPI",
+   "name_bn": "বিপিআই",
+   "aliases": [
+    "Bangladesh Petroleum Institute (BPI)"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "HCU",
+   "name_bn": "হাইড্রোকার্বন ইউনিট",
+   "aliases": [
+    "Hydrocarbon Unit (HCU)"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "DoEx",
+   "name_bn": "বিষ্ফোরক",
+   "aliases": [
+    "Department of Explosives (DoEx)"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "BMD",
+   "name_bn": "বিএমডি",
+   "aliases": [
+    "Bureau of Mineral Development (BMD)"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "BERC",
+   "name_bn": "বার্ক (বাংলাদেশ এনার্জি রেগুলেটরি কমিশন)",
+   "aliases": [
+    "Bangladesh Energy Regulatory Commission (BERC)"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "BAPEX",
+   "name_bn": "বাপেক্স",
+   "aliases": [
+    "Bangladesh Petroleum Exploration and Production Company Limited"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "BGFCL",
+   "name_bn": "বাংলাদেশ গ্যাস ফিল্ডস কোম্পানি লিমিটেড",
+   "aliases": [
+    "Bangladesh Gas Fields Company Limited"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "SGFL",
+   "name_bn": "সিলেট গ্যাস ফিল্ডস লিমিটেড",
+   "aliases": [
+    "Sylhet Gas Fields Limited"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "GTCL",
+   "name_bn": "গ্যাস ট্রান্সমিশন কোম্পানি লিমিটেড",
+   "aliases": [
+    "Gas Transmission Company Limited"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "TGTDCL",
+   "name_bn": "তিতাস গ্যাস ট্রান্সমিশন অ্যান্ড",
+   "aliases": [
+    "Titas Gas Transmission & Distribution Company Limited"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "BGDCL",
+   "name_bn": "বাংলাদেশ গ্যাস ডিস্ট্রিবিউশন কোম্পানি লিমিটেড",
+   "aliases": [
+    "Bakhrabad Gas Distribution Company Limited"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "JGTDSL",
+   "name_bn": "জালালাবাদ গ্যাস ট্রান্সমিশন অ্যান্ড ডিস্ট্রিবিউশন সিস্টেম লিমিটেড",
+   "aliases": [
+    "Jalalabad Gas Transmission and Distribution System Limited"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "PGCL",
+   "name_bn": "পশ্চিমাঞ্চল গ্যাস কোম্পানি লিমিটেড",
+   "aliases": [
+    "Pashchimanchal Gas Company Limited"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "KGDCL",
+   "name_bn": "কর্ণফুলী গ্যাস ডিস্ট্রিবিউশন কোম্পানি লিমিটেড",
+   "aliases": [
+    "Karnaphuli Gas Distribution Company Limited"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "SGCL",
+   "name_bn": "সুন্দরবন গ্যাস কোম্পানি লিঃ",
+   "aliases": [
+    "Sundarban Gas Company Limited"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "RPGCL",
+   "name_bn": "রূপান্তরিত প্রাকৃতিক গ্যাস কোম্পানি লিমিটেড",
+   "aliases": [
+    "Rupantarita Prakritik Gas Company Limited"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "BCMCL",
+   "name_bn": "বড়পুকুরিয়া কয়লা খনি কোম্পানি লিমিটেড",
+   "aliases": [
+    "Barapukuria Coal Mining Company Limited"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "MGMCL",
+   "name_bn": "মধ্যপাড়া গ্রানাইট মাইনিং কোম্পানি লিমিটেড",
+   "aliases": [
+    "Maddhapara Granite Mining Company Limited"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "ERPLC",
+   "name_bn": "ইস্টার্ন রিফাইনারি পিএলসি",
+   "aliases": [
+    "Eastern Refinery PLC"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "POPLC",
+   "name_bn": "পদ্মা অয়েল পিএলসি",
+   "aliases": [
+    "Padma Oil PLC"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "JOPLC",
+   "name_bn": "যমুনা অয়েল পিএলসি",
+   "aliases": [
+    "Jamuna Oil PLC"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "MPPLC",
+   "name_bn": "মেঘনা পেট্রোলিয়াম পিএলসি",
+   "aliases": [
+    "Meghna Petroleum PLC"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "LPGL",
+   "name_bn": "এলপিজি গ্যাস",
+   "aliases": [
+    "L P Gas Limited"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "ELBPLC",
+   "name_bn": "ইএলবিএল (ইস্টার্ন লুব্রিকেন্টস ব্লেন্ডারস পিএলসি)",
+   "aliases": [
+    "Eastern Lubricants Blenders PLC"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "SAOCL",
+   "name_bn": "এসএওসিএল (স্ট্যান্ডার্ড এশিয়াটিক অয়েল কোম্পানি লিমিটেড)",
+   "aliases": [
+    "Standard Asiatic Oil Company Limited"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "TULLOW",
+   "name_bn": null,
+   "aliases": []
+  },
+  {
+   "id": 30,
+   "name": "CHEVRON",
+   "name_bn": null,
+   "aliases": []
+  },
+  {
+   "id": 31,
+   "name": "MLNG",
+   "name_bn": null,
+   "aliases": []
+  },
+  {
+   "id": 32,
+   "name": "SLNG",
+   "name_bn": null,
+   "aliases": []
+  },
+  {
+   "id": 33,
+   "name": "EMRD",
+   "name_bn": null,
+   "aliases": [
+    "Energy & Mineral Resources Division"
+   ]
+  }
+ ],
+ "sector": [
+  {
+   "id": 1,
+   "name": "Power",
+   "name_bn": "বিদ্যুৎ",
+   "aliases": [
+    "power sector",
+    "electricity",
+    "বিদ্যুৎ খাত",
+    "পাওয়ার"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Fertilizer",
+   "name_bn": "সার",
+   "aliases": [
+    "fertiliser",
+    "সার কারখানা",
+    "সার খাত"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Captive Power",
+   "name_bn": "ক্যাপটিভ পাওয়ার",
+   "aliases": [
+    "captive"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Industry",
+   "name_bn": "শিল্প",
+   "aliases": [
+    "industrial",
+    "industry sector",
+    "শিল্প খাত"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Commercial",
+   "name_bn": "বাণিজ্যিক",
+   "aliases": [
+    "commercial sector",
+    "বাণিজ্যিক খাত"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Tea",
+   "name_bn": "চা",
+   "aliases": [
+    "tea garden",
+    "চা বাগান"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "CNG",
+   "name_bn": "সিএনজি",
+   "aliases": [
+    "compressed natural gas",
+    "cng station"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Residential",
+   "name_bn": "আবাসিক",
+   "aliases": [
+    "household",
+    "domestic",
+    "গৃহস্থালি",
+    "গৃহস্থালী"
+   ]
+  }
+ ],
+ "coal_mine": [
+  {
+   "id": 20,
+   "name": "Barapukuria",
+   "name_bn": "বড়পুকুরিয়া",
+   "org_id": 20,
+   "aliases": [
+    "barapukuria coal mine",
+    "boropukuria",
+    "bcmcl",
+    "বড়পুকুরিয়া কয়লা খনি"
+   ]
+  }
+ ],
+ "product_groups": {
+  "ALC": [
+   1
+  ],
+  "MURBAN": [
+   2
+  ],
+  "CONDENSATE": [
+   3
+  ],
+  "LPG": [
+   4
+  ],
+  "NAPHTHA": [
+   5
+  ],
+  "SBPS": [
+   6
+  ],
+  "Marine Fuel": [
+   7
+  ],
+  "HOBC": [
+   8
+  ],
+  "MTT": [
+   9
+  ],
+  "JET A-1": [
+   10
+  ],
+  "Kerosene": [
+   11,
+   20
+  ],
+  "Diesel": [
+   12,
+   19
+  ],
+  "JBO": [
+   13
+  ],
+  "LDO": [
+   14
+  ],
+  "Lube": [
+   15
+  ],
+  "BITUMEN": [
+   16
+  ],
+  "Octane": [
+   17
+  ],
+  "Petrol": [
+   18
+  ],
+  "Furnace Oil": [
+   21,
+   25
+  ],
+  "SBP": [
+   23
+  ],
+  "LDO (RF)": [
+   24
+  ],
+  "RCO (ABP)": [
+   26
+  ],
+  "RCO (VB)": [
+   27
+  ],
+  "Semi-Naptha": [
+   28
+  ],
+  "Semi-Petrol": [
+   29
+  ],
+  "CRUDE (Murban)": [
+   31
+  ],
+  "CRUDE(Arab Light)": [
+   32
+  ],
+  "CRUDE(Bituminous)": [
+   33
+  ],
+  "NGC": [
+   34
+  ]
+ }
+}

@@ -1,0 +1,1383 @@
+{
+  "domains": {
+    "gas": [
+      "gas_production",
+      "gas_transmission",
+      "gas_distribution",
+      "monthly_gas_distribution",
+      "yearly_gas_distribution",
+      "gas_distribution_sector",
+      "gas_reserve",
+      "historical_gas_production",
+      "gas_condensate_handling",
+      "gas_cng_monthy_activities",
+      "gas_field",
+      "gas_well",
+      "organization_info"
+    ],
+    "petroleum": [
+      "oil_stock",
+      "oil_sale",
+      "sgfl_daily_production",
+      "oil_sgfl_stock",
+      "oil_import_by_erl",
+      "oil_consumption",
+      "oil_hist_product_wise",
+      "bpc_sale_petroleum",
+      "demand_forecast",
+      "oil_price",
+      "oil_product",
+      "product_group_map",
+      "oil_depot",
+      "oil_product_mapping",
+      "oil_product_static_data",
+      "organization_info"
+    ],
+    "coal": [
+      "coal_daily_production",
+      "coal_monthly_production",
+      "coal_import_yearly",
+      "organization_info"
+    ],
+    "lpg": [
+      "lpg_scenario",
+      "sgfl_daily_production",
+      "oil_sgfl_stock",
+      "oil_hist_product_wise",
+      "demand_forecast"
+    ],
+    "power": [
+      "net_electricity_generation",
+      "power_generation_capacity_fuel_type",
+      "gas_distribution",
+      "monthly_gas_distribution",
+      "gas_distribution_sector",
+      "oil_consumption"
+    ],
+    "energy_mix": [
+      "total_primary_energy_history",
+      "total_primary_energy",
+      "demand_forecast"
+    ]
+  },
+  "tables": {
+    "gas_production": {
+      "tier": 1,
+      "domain": "gas",
+      "grain": "daily",
+      "description": "Daily gas and condensate production per field/well/company.",
+      "columns": {
+        "id": {
+          "type": "BIGINT",
+          "description": "Primary key"
+        },
+        "report_date": {
+          "type": "DATE",
+          "description": "Reporting date"
+        },
+        "gas_field_id": {
+          "type": "BIGINT",
+          "description": "FK gas_field.id (NULL for LNG)"
+        },
+        "well_id": {
+          "type": "BIGINT",
+          "description": "FK gas_well.id (NULL for LNG and condensate)"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (operator)"
+        },
+        "production_type": {
+          "type": "VARCHAR",
+          "description": "'gas' or 'condensate'"
+        },
+        "gas_cat": {
+          "type": "VARCHAR",
+          "description": "Supply category: 'NOC', 'IOC' or 'LNG'"
+        },
+        "production": {
+          "type": "DOUBLE",
+          "unit": "MMCFD for gas, BBL for condensate",
+          "description": "Produced quantity",
+          "measure": {
+            "gas": "rate",
+            "condensate": "quantity"
+          }
+        },
+        "capacity": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Field/well daily capacity"
+        }
+      },
+      "dq_rules": [
+        "DQ01: only report_date >= 2024-07-01 is loaded.",
+        "Natural gas: production_type = 'gas', unit MMCFD. Condensate: production_type = 'condensate', unit BBL. Never sum them together.",
+        "CRITICAL: LNG rows have production_type='gas', gas_cat='LNG', but gas_field_id and well_id are NULL. Do NOT filter by well_id IS NOT NULL for total national gas, or LNG will be excluded!",
+        "DQ03 dedup (keep the latest reload of each row): WHERE id IN (SELECT MAX(id) FROM gas_production GROUP BY report_date, production_type, org_id, gas_cat, COALESCE(gas_field_id, 0), COALESCE(well_id, 0)). The COALESCE is required: the two LNG terminals (org 31 MLNG and org 32 SLNG) both have NULL field and well and would otherwise be merged into one, losing about 45% of LNG.",
+        "GRAIN: one row per well (or per LNG terminal) per day. A field's, a company's or the national production for a day is the SUM of its rows for that day. For an average over several days, first SUM per day, then AVG across the days. NEVER use AVG(production) directly over rows: that is a per-well average, 25 times too small for a field.",
+        "UNIT: production is a daily rate (MMCFD). Over a period report the average daily rate (MMCFD) or, if a total volume is wanted, the sum of the daily rates labelled MMCF. Never label a sum of daily rates as MMCFD."
+      ]
+    },
+    "gas_transmission": {
+      "tier": 1,
+      "domain": "gas",
+      "grain": "daily",
+      "description": "Daily gas inflow, transmitted volume, and outflow per transmission company (e.g. GTCL). Used to reconcile production vs distribution.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (transmission company, e.g. GTCL id=12)"
+        },
+        "inflow": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Gas entering transmission network",
+          "measure": "rate"
+        },
+        "transmission": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Gas transmitted",
+          "measure": "rate"
+        },
+        "outflow": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Gas delivered out of network",
+          "measure": "rate"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ03: report_date >= 2024-07-01 and deduplicated per (report_date, org_id)."
+      ]
+    },
+    "gas_distribution": {
+      "tier": 1,
+      "domain": "gas",
+      "grain": "daily",
+      "description": "Daily gas distribution (supply) by distribution company and sector (DAILY table only records 3 sectors: Power id=1, Fertilizer id=2, Other id=9).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "sector_id": {
+          "type": "BIGINT",
+          "description": "FK gas_distribution_sector.id"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (distribution company)"
+        },
+        "supply": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Supplied gas quantity",
+          "measure": "rate"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ03: report_date >= 2024-07-01 and deduplicated per (report_date, org_id, sector_id).",
+        "Column name is 'supply', not 'quantity'.",
+        "IMPORTANT: Daily gas_distribution only contains Power, Fertilizer, and Other. For all 9 sectors (Industry, Residential, CNG, Captive Power, Commercial, Tea), use monthly_gas_distribution or yearly_gas_distribution.",
+        "The 'demand' column exists but is empty in every row (checked: 0 filled rows). No gas demand is recorded; do not report demand from this table."
+      ]
+    },
+    "monthly_gas_distribution": {
+      "tier": 3,
+      "domain": "gas",
+      "grain": "monthly",
+      "description": "Monthly gas supply by distribution company across ALL 9 consumer sectors (Power, Fertilizer, Captive Power, Industry, Commercial, Tea, CNG, Residential, Other) from 2021-07 onwards.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE",
+          "description": "First day of the month (e.g. 2026-08-01)"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (distribution company)"
+        },
+        "sector_id": {
+          "type": "BIGINT",
+          "description": "FK gas_distribution_sector.id (all 9 sectors)"
+        },
+        "supply": {
+          "type": "DOUBLE",
+          "unit": "MMCF",
+          "description": "Monthly gas supplied to the sector",
+          "measure": "quantity"
+        }
+      },
+      "dq_rules": [
+        "Use this table when asked about monthly gas distribution or sectors not in daily data (Industry, Residential, CNG, Captive Power, Commercial, Tea).",
+        "GRAIN: one row per distribution company and sector per month; report_date is the first day of that month. supply is the month's volume in MMCF (a quantity): SUM it across companies and months. Do not compare it directly with the daily rate (MMCFD) in gas_distribution.",
+        "The 'demand' column exists but is empty in every row (checked: 0 filled rows). No gas demand is recorded; do not report demand from this table."
+      ]
+    },
+    "yearly_gas_distribution": {
+      "tier": 3,
+      "domain": "gas",
+      "grain": "yearly",
+      "description": "Annual (fiscal year) gas supply by distribution company across all 9 sectors (FY 2020-21 to 2025-26).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Bangladesh fiscal year text, e.g. '2023-24', '2024-25'"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id"
+        },
+        "sector_id": {
+          "type": "BIGINT",
+          "description": "FK gas_distribution_sector.id"
+        },
+        "supply": {
+          "type": "DOUBLE",
+          "unit": "MMCF",
+          "description": "Annual gas supplied to the sector",
+          "measure": "quantity"
+        }
+      },
+      "dq_rules": [
+        "The 'demand' column exists but is empty in every row (checked: 0 filled rows). No gas demand is recorded; do not report demand from this table."
+      ]
+    },
+    "gas_distribution_sector": {
+      "tier": 2,
+      "domain": "gas",
+      "grain": "static",
+      "description": "Gas distribution sectors (1=Power, 2=Fertilizer, 3=Captive Power, 4=Industry, 5=Commercial, 6=Tea, 7=CNG, 8=Residential, 9=Other).",
+      "columns": {
+        "id": {
+          "type": "BIGINT",
+          "description": "Sector ID"
+        },
+        "sector": {
+          "type": "VARCHAR",
+          "description": "Sector name"
+        }
+      }
+    },
+    "gas_condensate_handling": {
+      "tier": 3,
+      "domain": "gas",
+      "grain": "monthly",
+      "description": "Monthly condensate received and supplied (Jan 2024 to Sep 2026).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE",
+          "description": "First day of the month (parsed from report_month)"
+        },
+        "report_month": {
+          "type": "VARCHAR",
+          "description": "Month label, e.g. 'January 2024'"
+        },
+        "condensate_received": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Condensate received in the month"
+        },
+        "condensate_supplied": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Condensate supplied in the month"
+        }
+      }
+    },
+    "gas_cng_monthy_activities": {
+      "tier": 3,
+      "domain": "gas",
+      "grain": "monthly",
+      "description": "Monthly count of CNG refuelling stations and CNG-converted vehicles (Jan 2024 to Sep 2026).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE",
+          "description": "First day of the month (parsed from report_month)"
+        },
+        "report_month": {
+          "type": "VARCHAR",
+          "description": "Month label, e.g. 'January 2024'"
+        },
+        "refuelling_station": {
+          "type": "BIGINT",
+          "unit": "count",
+          "description": "Number of CNG refuelling stations"
+        },
+        "vehicle": {
+          "type": "BIGINT",
+          "unit": "count",
+          "description": "Number of CNG-converted vehicles"
+        }
+      }
+    },
+    "historical_gas_production": {
+      "tier": 3,
+      "domain": "gas",
+      "grain": "yearly",
+      "description": "Long-run annual average national gas production and LNG supply by fiscal year (2008-09 to 2021-22).",
+      "columns": {
+        "year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2008-09' to '2021-22'"
+        },
+        "gas": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Annual average domestic gas production"
+        },
+        "lng": {
+          "type": "DOUBLE",
+          "unit": "MMCFD",
+          "description": "Annual average LNG supply"
+        }
+      }
+    },
+    "oil_stock": {
+      "tier": 1,
+      "domain": "petroleum",
+      "grain": "daily",
+      "description": "Daily oil stock (opening and closing) by depot and product.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "oil_depot_id": {
+          "type": "BIGINT",
+          "description": "FK oil_depot.id"
+        },
+        "oil_product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (marketing company)"
+        },
+        "opening_stock": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Opening stock in Metric Tons",
+          "measure": "level"
+        },
+        "present_stock": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Closing/current stock in Metric Tons",
+          "measure": "level"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ03: report_date >= 2024-07-01 and deduplicated per (report_date, oil_depot_id, oil_product_id).",
+        "Columns are 'opening_stock' and 'present_stock' (closing stock), not 'stock_mt' or 'quantity'.",
+        "MEASURE: present_stock and opening_stock are levels (a snapshot per depot, product and day). For a day, SUM across depots/products; for a period, take the closing stock of the last reported day. Never SUM or AVG stock across days."
+      ]
+    },
+    "oil_sale": {
+      "tier": 1,
+      "domain": "petroleum",
+      "grain": "daily",
+      "description": "Daily oil sales by depot and product.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "oil_depot_id": {
+          "type": "BIGINT",
+          "description": "FK oil_depot.id"
+        },
+        "oil_product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id"
+        },
+        "sale": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Sales in Metric Tons",
+          "measure": "quantity"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ03: report_date >= 2024-07-01 and deduplicated per (report_date, oil_depot_id, oil_product_id, org_id).",
+        "Column name is 'sale', not 'quantity'."
+      ]
+    },
+    "sgfl_daily_production": {
+      "tier": 1,
+      "domain": "petroleum",
+      "grain": "daily",
+      "description": "Daily production of petroleum products (MS, kerosene, diesel, octane, LPG, petrol) at the SGFL (Sylhet Gas Fields Ltd) condensate fractionation plant.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "ms": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Motor Spirit (MS) produced"
+        },
+        "kerosene": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Kerosene produced"
+        },
+        "diesel": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Diesel produced"
+        },
+        "octane": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Octane produced"
+        },
+        "lpg": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "LPG produced"
+        },
+        "petrol": {
+          "type": "DOUBLE",
+          "unit": "Litre",
+          "description": "Petrol produced"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ05: report_date >= 2024-07-01 (excludes May 2024 go-live test rows)."
+      ]
+    },
+    "oil_sgfl_stock": {
+      "tier": 1,
+      "domain": "petroleum",
+      "grain": "daily",
+      "description": "Daily opening and closing stock of condensate-derived products at the SGFL plant.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (11 = SGFL)"
+        },
+        "oil_depot_name": {
+          "type": "VARCHAR",
+          "description": "Always 'SGFL'"
+        },
+        "oil_product_name": {
+          "type": "VARCHAR",
+          "description": "Product name ('Octane', 'LPG', 'MS', 'Kerosene', 'Diesel', 'Petrol')"
+        },
+        "opening_stock": {
+          "type": "DOUBLE",
+          "description": "Opening stock"
+        },
+        "closing_stock": {
+          "type": "DOUBLE",
+          "description": "Closing stock"
+        }
+      }
+    },
+    "oil_import_by_erl": {
+      "tier": 3,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Annual crude and petroleum product volumes received or processed by Eastern Refinery Ltd (ERL) by fiscal year.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2022-2023', '2023-2024'"
+        },
+        "oil_product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "rec_or_pro": {
+          "type": "VARCHAR",
+          "description": "'received' (imported/received) or 'process' (processed at refinery)"
+        },
+        "quantity": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Quantity in Metric Tons"
+        }
+      }
+    },
+    "oil_consumption": {
+      "tier": 3,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Annual petroleum consumption by economic sector (FY 2018-19 to 2023-24).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2023-24'"
+        },
+        "agriculture": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Agriculture sector consumption"
+        },
+        "industry": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Industry sector consumption"
+        },
+        "electricity": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Power/electricity sector consumption"
+        },
+        "communication": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Transport/communication sector consumption"
+        },
+        "household": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Household/residential consumption"
+        },
+        "other": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Other sector consumption"
+        }
+      }
+    },
+    "oil_hist_product_wise": {
+      "tier": 3,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Annual national petroleum sales/consumption by product (wide table, FY 2018-19 to 2023-24).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2023-24'"
+        },
+        "octane": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "petrol": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "kerosene": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "diesel": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "ldo": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "jbo": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "furnace_oil": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "lube_oil": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "grease": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "lpg": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "bitumen": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "sbps": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "mtt": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "jet": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "marine_fuel": {
+          "type": "BIGINT",
+          "unit": "MT"
+        }
+      }
+    },
+    "bpc_sale_petroleum": {
+      "tier": 3,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Historical BPC annual product sales (long format, FY 2011-12 to 2021-22).",
+      "columns": {
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year (also available as \"Year\")"
+        },
+        "product_name": {
+          "type": "VARCHAR",
+          "description": "Product name (also available as \"Products\")"
+        },
+        "sale_mt": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Annual sales in MT (also available as \"Value\")"
+        }
+      }
+    },
+    "oil_price": {
+      "tier": 4,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Annual crude and refined oil import volumes and cost in USD and BDT (Taka).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2021-2022', '2023-24'"
+        },
+        "oil_product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "oil_type": {
+          "type": "VARCHAR",
+          "description": "'crude' or 'refined'"
+        },
+        "m_ton": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Imported quantity in Metric Tons. One row per fiscal year, product and type; rows with 0 are placeholders.",
+          "measure": "quantity"
+        },
+        "bbls": {
+          "type": "DOUBLE",
+          "unit": "BBL",
+          "description": "Imported quantity in Barrels"
+        },
+        "usd": {
+          "type": "DOUBLE",
+          "unit": "USD",
+          "description": "Import cost in US Dollars"
+        },
+        "taka": {
+          "type": "DOUBLE",
+          "unit": "BDT",
+          "description": "Import cost in Bangladeshi Taka"
+        }
+      }
+    },
+    "product_group_map": {
+      "tier": 2,
+      "domain": "petroleum",
+      "grain": "mapping",
+      "description": "Mapping from individual product_id to product group (Diesel = HSD 12 + Diesel 19; Kerosene = SKO 11 + Kerosene 20; Furnace Oil = 21 + 25).",
+      "columns": {
+        "product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "group_name": {
+          "type": "VARCHAR",
+          "description": "Canonical group name (e.g. 'Diesel', 'Octane', 'Petrol', 'Kerosene', 'Furnace Oil')"
+        }
+      }
+    },
+    "coal_daily_production": {
+      "tier": 1,
+      "domain": "coal",
+      "grain": "daily",
+      "description": "Daily coal production for Barapukuria Coal Mine (BCMCL).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (20 = BCMCL)"
+        },
+        "quantity_mt": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Coal produced in Metric Tons",
+          "measure": "quantity"
+        }
+      },
+      "dq_rules": [
+        "DQ01 & DQ03: report_date >= 2024-07-01 and deduplicated per (report_date, org_id).",
+        "Barapukuria is the only active coal mine, managed by BCMCL (org_id = 20)."
+      ]
+    },
+    "coal_monthly_production": {
+      "tier": 3,
+      "domain": "coal",
+      "grain": "monthly",
+      "description": "Monthly coal production summary for BCMCL (Barapukuria).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (20 = BCMCL)"
+        },
+        "org_short_name": {
+          "type": "VARCHAR",
+          "description": "'BCMCL'"
+        },
+        "report_date": {
+          "type": "DATE",
+          "description": "Month date"
+        },
+        "quantity_mt": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Monthly coal produced in Metric Tons"
+        }
+      }
+    },
+    "coal_import_yearly": {
+      "tier": 3,
+      "domain": "coal",
+      "grain": "yearly",
+      "description": "Annual domestic public-sector coal production and private-sector coal imports by fiscal year (FY 2016-17 to 2023-24).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2016-17' to '2023-24'"
+        },
+        "public_sector_production": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Domestic public sector coal production in MT"
+        },
+        "import_private": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "Private sector coal imported in MT, one row per fiscal year",
+          "measure": "quantity"
+        }
+      }
+    },
+    "lpg_scenario": {
+      "tier": 3,
+      "domain": "lpg",
+      "grain": "yearly",
+      "description": "Annual LPG public-sector production and private-sector imports by fiscal year (FY 2004-05 to 2024-25).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2023-24', '2024-25'"
+        },
+        "public_sector_production": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "LPG produced by public sector in MT"
+        },
+        "import_private": {
+          "type": "DOUBLE",
+          "unit": "MT",
+          "description": "LPG imported by private sector in MT"
+        }
+      }
+    },
+    "net_electricity_generation": {
+      "tier": 3,
+      "domain": "power",
+      "grain": "yearly",
+      "description": "Annual national net electricity generation in GWh by fiscal year (FY 2008-09 to 2021-22).",
+      "columns": {
+        "year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2008-09' to '2021-22'"
+        },
+        "net_electricity_gwh": {
+          "type": "BIGINT",
+          "unit": "GWh",
+          "description": "Net electricity generation in Gigawatt-hours"
+        }
+      }
+    },
+    "power_generation_capacity_fuel_type": {
+      "tier": 4,
+      "domain": "power",
+      "grain": "snapshot",
+      "description": "Installed power generation capacity by fuel type (Gas, Furnace Oil, Coal, Import, etc.).",
+      "columns": {
+        "fuel_type": {
+          "type": "VARCHAR",
+          "description": "Fuel type ('Gas', 'Furnace Oil', 'Coal', 'Import', 'Hydro/Solar/Other')"
+        },
+        "amount": {
+          "type": "DOUBLE",
+          "unit": "MW",
+          "description": "Installed generation capacity in Megawatts (MW)"
+        },
+        "percent": {
+          "type": "DOUBLE",
+          "unit": "ratio (multiply by 100 for %)",
+          "description": "Fraction of total capacity (e.g. 0.052 = 5.2%)"
+        }
+      }
+    },
+    "total_primary_energy_history": {
+      "tier": 3,
+      "domain": "energy_mix",
+      "grain": "yearly",
+      "description": "Historical primary energy supply by energy source (fiscal year).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2024-2025', '2022-2023'"
+        },
+        "enargy_name": {
+          "type": "VARCHAR",
+          "description": "Energy source (spelled 'enargy_name' in DB), e.g. 'GAS', 'LNG', 'Oil', 'Coal (Domestic)', 'LPG'"
+        },
+        "quantity": {
+          "type": "DOUBLE",
+          "unit": "MTOE",
+          "description": "Energy supply quantity"
+        }
+      },
+      "dq_rules": [
+        "Deduplication: only MAX(id) per (report_year, enargy_name) is kept.",
+        "Column for energy source is spelled 'enargy_name'.",
+        "Share is computed as: 100.0 * quantity / SUM(quantity) OVER (PARTITION BY report_year)."
+      ]
+    },
+    "total_primary_energy": {
+      "tier": 3,
+      "domain": "energy_mix",
+      "grain": "snapshot",
+      "description": "Latest fiscal year snapshot of primary energy supply by source.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_year": {
+          "type": "VARCHAR",
+          "description": "Latest fiscal year ('2024-2025')"
+        },
+        "enargy_name": {
+          "type": "VARCHAR",
+          "description": "Energy source name"
+        },
+        "quantity": {
+          "type": "DOUBLE",
+          "unit": "MTOE",
+          "description": "Primary energy quantity in MTOE"
+        }
+      }
+    },
+    "gas_field": {
+      "tier": 2,
+      "domain": "gas",
+      "grain": "static",
+      "description": "Gas fields in Bangladesh (Bibiyana id=21, Titas id=14, Jalalabad, Kailashtilla, Rashidpur, etc.).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id (operator)"
+        },
+        "field_name": {
+          "type": "VARCHAR"
+        },
+        "field_short_name": {
+          "type": "VARCHAR"
+        },
+        "capacity": {
+          "type": "DOUBLE",
+          "unit": "MMCFD"
+        },
+        "field_status": {
+          "type": "INTEGER",
+          "description": "1 = active"
+        }
+      }
+    },
+    "gas_well": {
+      "tier": 2,
+      "domain": "gas",
+      "grain": "static",
+      "description": "Individual wells in gas fields.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "org_id": {
+          "type": "BIGINT"
+        },
+        "gas_field_id": {
+          "type": "BIGINT",
+          "description": "FK gas_field.id"
+        },
+        "well_name": {
+          "type": "VARCHAR"
+        },
+        "well_status": {
+          "type": "INTEGER",
+          "description": "1 = active"
+        }
+      }
+    },
+    "gas_reserve": {
+      "tier": 4,
+      "domain": "gas",
+      "grain": "snapshot",
+      "description": "Gas reserves snapshot per gas field (2P initial reserve and remaining recoverable reserve in BCF).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "report_date": {
+          "type": "DATE"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id"
+        },
+        "gas_field_id": {
+          "type": "BIGINT",
+          "description": "FK gas_field.id"
+        },
+        "2p_reserve": {
+          "type": "DOUBLE",
+          "unit": "BCF",
+          "description": "2P initial recoverable reserve in BCF (must quote column as \"2p_reserve\")"
+        },
+        "remaining_reserve": {
+          "type": "DOUBLE",
+          "unit": "BCF",
+          "description": "Remaining recoverable reserve in BCF"
+        },
+        "no_of_well": {
+          "type": "INTEGER"
+        },
+        "no_of_active_well": {
+          "type": "INTEGER"
+        }
+      }
+    },
+    "oil_depot": {
+      "tier": 2,
+      "domain": "petroleum",
+      "grain": "static",
+      "description": "Petroleum storage depots across marketing companies (Padma, Jamuna, Meghna, SAOCL).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id"
+        },
+        "depot_name": {
+          "type": "VARCHAR"
+        },
+        "depot_short_name": {
+          "type": "VARCHAR"
+        },
+        "depot_status": {
+          "type": "INTEGER",
+          "description": "1 = active"
+        }
+      }
+    },
+    "oil_product_static_data": {
+      "tier": 2,
+      "domain": "petroleum",
+      "grain": "static",
+      "description": "Reference storage capacity and dead stock (MT) per petroleum product (Diesel, Octane, Petrol, Furnace Oil, JET A-1, Kerosene, Marine Fuel). A fixed table with no date: use it to express stock as a share of tank capacity, never as a time series. Join to oil_product on product_name.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "product_name": {
+          "type": "VARCHAR",
+          "description": "Matches oil_product.product_name"
+        },
+        "storage_capacity": {
+          "type": "DOUBLE",
+          "description": "Tank capacity in metric tons"
+        },
+        "dead_stock": {
+          "type": "DOUBLE",
+          "description": "Stock that cannot be drawn down, metric tons"
+        }
+      }
+    },
+    "oil_product": {
+      "tier": 2,
+      "domain": "petroleum",
+      "grain": "static",
+      "description": "Petroleum product types (Diesel id=19, HSD id=12, Octane id=17, Petrol id=18, Kerosene id=20, SKO id=11, JET A-1 id=10, Furnace Oil id=21, etc.).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "product_name": {
+          "type": "VARCHAR"
+        },
+        "product_name_full": {
+          "type": "VARCHAR"
+        },
+        "status": {
+          "type": "INTEGER",
+          "description": "1 = active"
+        }
+      }
+    },
+    "oil_product_mapping": {
+      "tier": 2,
+      "domain": "petroleum",
+      "grain": "static",
+      "description": "Expected product-to-depot reporting assignment per marketing company.",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "product_id": {
+          "type": "BIGINT",
+          "description": "FK oil_product.id"
+        },
+        "depot_id": {
+          "type": "BIGINT",
+          "description": "FK oil_depot.id"
+        },
+        "org_id": {
+          "type": "BIGINT",
+          "description": "FK organization_info.id"
+        },
+        "status": {
+          "type": "INTEGER",
+          "description": "1 = active"
+        }
+      }
+    },
+    "organization_info": {
+      "tier": 2,
+      "domain": "common",
+      "grain": "static",
+      "description": "EMRD agencies and operating companies (Petrobangla, BPC, BAPEX, BGFCL, SGFL, GTCL, TGTDCL, BGDCL, JGTDSL, KGDCL, PGCL, SGCL, RPGCL, Chevron, Tullow, POCL, JOCL, MPL, ERL, BCMCL, etc.).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "org_name": {
+          "type": "VARCHAR"
+        },
+        "org_name_bn": {
+          "type": "VARCHAR"
+        },
+        "org_short_name": {
+          "type": "VARCHAR",
+          "description": "Best short display name (BAPEX, SGFL, GTCL, POCL, JOCL, MPL, BCMCL, etc.)"
+        },
+        "pare_id": {
+          "type": "DOUBLE",
+          "description": "Parent agency id (0 = top-level agency like Petrobangla id=1 or BPC id=2)"
+        },
+        "org_category": {
+          "type": "BIGINT",
+          "description": "1 = agency, 2 = company"
+        },
+        "org_status": {
+          "type": "BIGINT",
+          "description": "1 = active"
+        }
+      }
+    },
+    "demand_forecast": {
+      "tier": 4,
+      "domain": "petroleum",
+      "grain": "yearly",
+      "description": "Official 10-year petroleum product demand forecast by fiscal year (FY 2023-24 to 2032-33, in MT).",
+      "columns": {
+        "id": {
+          "type": "BIGINT"
+        },
+        "fiscal_year": {
+          "type": "VARCHAR",
+          "description": "Fiscal year, e.g. '2023-24' to '2032-33'"
+        },
+        "diesel": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast diesel demand in MT"
+        },
+        "octane": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast octane demand in MT"
+        },
+        "petrol": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast petrol demand in MT"
+        },
+        "kerosene": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast kerosene demand in MT"
+        },
+        "furnace_oil": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast furnace oil demand in MT"
+        },
+        "jet_a1": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast Jet A-1 demand in MT (also available as \"Jet_A-1\")"
+        },
+        "lpg": {
+          "type": "BIGINT",
+          "unit": "MT",
+          "description": "Forecast LPG demand in MT"
+        },
+        "marine_fuel": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "jbo": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "lube_oil": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "grease": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "bitumen": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "sbp": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "mtt": {
+          "type": "BIGINT",
+          "unit": "MT"
+        },
+        "ldo": {
+          "type": "BIGINT",
+          "unit": "MT"
+        }
+      },
+      "dq_rules": [
+        "DQ13: Placeholder row for 2033-34 is already excluded in the ac_* view."
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "from": "gas_production.gas_field_id",
+      "to": "gas_field.id"
+    },
+    {
+      "from": "gas_production.well_id",
+      "to": "gas_well.id"
+    },
+    {
+      "from": "gas_production.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "gas_transmission.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "gas_distribution.sector_id",
+      "to": "gas_distribution_sector.id"
+    },
+    {
+      "from": "gas_distribution.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "monthly_gas_distribution.sector_id",
+      "to": "gas_distribution_sector.id"
+    },
+    {
+      "from": "monthly_gas_distribution.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "yearly_gas_distribution.sector_id",
+      "to": "gas_distribution_sector.id"
+    },
+    {
+      "from": "yearly_gas_distribution.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "oil_stock.oil_depot_id",
+      "to": "oil_depot.id"
+    },
+    {
+      "from": "oil_stock.oil_product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "oil_stock.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "oil_sale.oil_depot_id",
+      "to": "oil_depot.id"
+    },
+    {
+      "from": "oil_sale.oil_product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "oil_sale.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "oil_sgfl_stock.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "oil_import_by_erl.oil_product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "oil_price.oil_product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "product_group_map.product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "oil_product_mapping.product_id",
+      "to": "oil_product.id"
+    },
+    {
+      "from": "oil_product_mapping.depot_id",
+      "to": "oil_depot.id"
+    },
+    {
+      "from": "oil_product_mapping.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "coal_daily_production.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "coal_monthly_production.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "gas_reserve.gas_field_id",
+      "to": "gas_field.id"
+    },
+    {
+      "from": "gas_reserve.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "gas_field.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "gas_well.gas_field_id",
+      "to": "gas_field.id"
+    },
+    {
+      "from": "gas_well.org_id",
+      "to": "organization_info.id"
+    },
+    {
+      "from": "oil_depot.org_id",
+      "to": "organization_info.id"
+    }
+  ],
+  "measures": {
+    "rate": "A daily flow rate (e.g. MMCFD). Over a period: SUM the rows of each day, then AVG across the days. Never report a sum of daily rates in the rate's unit.",
+    "quantity": "An amount per day (e.g. MT, BBL). Over a period: SUM.",
+    "level": "A snapshot on that day (e.g. closing stock). Over a period: the value on the last reported day. Never SUM or AVG a level across days."
+  }
+}

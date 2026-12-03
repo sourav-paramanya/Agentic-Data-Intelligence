@@ -1,0 +1,241 @@
+{
+  "_note": "Meanings of the terms the assistant uses in its answers. The assistant quotes these word for word and never writes a definition of its own. DRAFT: needs sign-off from the EMRD data owners. 'figure': true marks a term that is also the name of a figure, so a bare 'what is <term>' is treated as a request for the number, not for the meaning.",
+  "terms": [
+    {
+      "id": "emrd",
+      "name_en": "EMRD",
+      "name_bn": "ইএমআরডি",
+      "aliases": [
+        "emrd",
+        "energy and mineral resources division",
+        "energy division",
+        "ইএমআরডি",
+        "জ্বালানি ও খনিজ সম্পদ বিভাগ",
+        "জ্বালানি বিভাগ"
+      ],
+      "en": "Energy and Mineral Resources Division: the division of the Government of Bangladesh's Ministry of Power, Energy and Mineral Resources that is responsible for the gas, petroleum, coal and mineral resources sector. This assistant answers from the data EMRD records: gas supply, distribution and transmission, condensate, petroleum stock and sales, and coal production.",
+      "bn": "জ্বালানি ও খনিজ সম্পদ বিভাগ (Energy and Mineral Resources Division): গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের বিদ্যুৎ, জ্বালানি ও খনিজ সম্পদ মন্ত্রণালয়ের একটি বিভাগ, যা গ্যাস, জ্বালানি তেল, কয়লা ও খনিজ সম্পদ খাতের দায়িত্বে আছে। এই সহকারী ইএমআরডি-র নথিভুক্ত তথ্য থেকে উত্তর দেয়: গ্যাস সরবরাহ, বিতরণ ও সঞ্চালন, কনডেনসেট, জ্বালানি তেলের মজুত ও বিক্রি এবং কয়লা উৎপাদন।"
+    },
+    {
+      "id": "petrobangla",
+      "name_en": "Petrobangla",
+      "name_bn": "পেট্রোবাংলা",
+      "aliases": [
+        "petrobangla",
+        "bangladesh oil gas and mineral corporation",
+        "bogmc",
+        "পেট্রোবাংলা"
+      ],
+      "en": "Bangladesh Oil, Gas and Mineral Corporation: the state corporation under EMRD that oversees gas exploration, production, transmission and distribution and coal mining through its companies.",
+      "bn": "বাংলাদেশ তেল, গ্যাস ও খনিজ সম্পদ করপোরেশন: ইএমআরডি-র অধীন রাষ্ট্রীয় করপোরেশন, যা তার কোম্পানিগুলোর মাধ্যমে গ্যাস অনুসন্ধান, উৎপাদন, সঞ্চালন ও বিতরণ এবং কয়লা উত্তোলন তদারক করে।"
+    },
+    {
+      "id": "bpc",
+      "name_en": "BPC",
+      "name_bn": "বিপিসি",
+      "aliases": [
+        "bpc",
+        "bangladesh petroleum corporation",
+        "বিপিসি",
+        "বাংলাদেশ পেট্রোলিয়াম করপোরেশন"
+      ],
+      "en": "Bangladesh Petroleum Corporation: the state corporation under EMRD that imports, stores and markets petroleum products through its marketing companies and depots.",
+      "bn": "বাংলাদেশ পেট্রোলিয়াম করপোরেশন: ইএমআরডি-র অধীন রাষ্ট্রীয় করপোরেশন, যা তার বিপণন কোম্পানি ও ডিপোর মাধ্যমে জ্বালানি তেল আমদানি, মজুত ও বিপণন করে।"
+    },
+    {
+      "id": "gtcl",
+      "name_en": "GTCL",
+      "name_bn": "জিটিসিএল",
+      "aliases": [
+        "gtcl",
+        "gas transmission company limited",
+        "gas transmission company",
+        "জিটিসিএল"
+      ],
+      "en": "Gas Transmission Company Limited: the Petrobangla company that operates the national high-pressure gas transmission network. The gas transmission figures here come from its daily report.",
+      "bn": "গ্যাস ট্রান্সমিশন কোম্পানি লিমিটেড: পেট্রোবাংলার কোম্পানি, যা জাতীয় উচ্চচাপ গ্যাস সঞ্চালন নেটওয়ার্ক পরিচালনা করে। এখানকার গ্যাস সঞ্চালনের তথ্য এর দৈনিক রিপোর্ট থেকে আসে।"
+    },
+    {
+      "id": "domestic_gas",
+      "name_en": "Domestic gas",
+      "name_bn": "দেশীয় গ্যাস",
+      "aliases": [
+        "domestic gas",
+        "domestic",
+        "domestically produced gas",
+        "local gas",
+        "দেশীয় গ্যাস",
+        "দেশীয়",
+        "দেশি গ্যাস",
+        "ডোমেস্টিক"
+      ],
+      "en": "Gas produced from gas fields inside Bangladesh. In this assistant, 'Domestic' is the sum of two supply categories: NOC (national companies) and IOC (international companies operating fields in Bangladesh). Imported LNG is not part of it. The word is also sometimes used for household use; the household sector is called 'Residential' here.",
+      "bn": "বাংলাদেশের ভেতরের গ্যাসক্ষেত্র থেকে উৎপাদিত গ্যাস। এই সহকারীতে 'Domestic' (দেশীয়) বলতে দুটি সরবরাহ শ্রেণির যোগফল বোঝায়: NOC (জাতীয় কোম্পানি) এবং IOC (বাংলাদেশে গ্যাসক্ষেত্র পরিচালনাকারী আন্তর্জাতিক কোম্পানি)। আমদানি করা LNG এর অন্তর্ভুক্ত নয়। শব্দটি কখনো কখনো গৃহস্থালি ব্যবহার বোঝাতেও ব্যবহৃত হয়; এখানে গৃহস্থালি খাতকে 'Residential' (আবাসিক) বলা হয়।"
+    },
+    {
+      "id": "lng",
+      "name_en": "LNG",
+      "name_bn": "এলএনজি",
+      "aliases": [
+        "lng",
+        "liquefied natural gas",
+        "rlng",
+        "re-gasified lng",
+        "এলএনজি",
+        "তরলীকৃত প্রাকৃতিক গ্যাস"
+      ],
+      "en": "Liquefied Natural Gas: natural gas cooled into a liquid so that it can be shipped. Bangladesh imports it, turns it back into gas at LNG terminals and feeds it into the national grid. In the data it is the supply category 'LNG', recorded per terminal and not per gas field or well.",
+      "bn": "তরলীকৃত প্রাকৃতিক গ্যাস (Liquefied Natural Gas): জাহাজে পরিবহনের জন্য প্রাকৃতিক গ্যাসকে ঠান্ডা করে তরল করা হয়। বাংলাদেশ এটি আমদানি করে, এলএনজি টার্মিনালে আবার গ্যাসে রূপান্তর করে জাতীয় গ্রিডে সরবরাহ করে। তথ্যে এটি 'LNG' সরবরাহ শ্রেণি; এটি টার্মিনাল অনুযায়ী নথিভুক্ত, কোনো গ্যাসক্ষেত্র বা কূপ অনুযায়ী নয়।"
+    },
+    {
+      "id": "noc",
+      "name_en": "NOC",
+      "name_bn": "এনওসি",
+      "aliases": [
+        "noc",
+        "national oil company",
+        "national oil companies",
+        "national company",
+        "এনওসি",
+        "জাতীয় কোম্পানি"
+      ],
+      "en": "National Oil Company: the supply category for gas produced by state-owned companies of Bangladesh.",
+      "bn": "National Oil Company (জাতীয় তেল কোম্পানি): বাংলাদেশের রাষ্ট্রীয় মালিকানাধীন কোম্পানিগুলোর উৎপাদিত গ্যাসের সরবরাহ শ্রেণি।"
+    },
+    {
+      "id": "ioc",
+      "name_en": "IOC",
+      "name_bn": "আইওসি",
+      "aliases": [
+        "ioc",
+        "international oil company",
+        "international oil companies",
+        "international company",
+        "আইওসি",
+        "আন্তর্জাতিক কোম্পানি"
+      ],
+      "en": "International Oil Company: the supply category for gas produced inside Bangladesh by international companies operating gas fields here.",
+      "bn": "International Oil Company (আন্তর্জাতিক তেল কোম্পানি): বাংলাদেশে গ্যাসক্ষেত্র পরিচালনাকারী আন্তর্জাতিক কোম্পানিগুলোর দেশের ভেতরে উৎপাদিত গ্যাসের সরবরাহ শ্রেণি।"
+    },
+    {
+      "id": "mmcfd",
+      "name_en": "MMCFD",
+      "name_bn": "এমএমসিএফডি",
+      "aliases": [
+        "mmcfd",
+        "mmscfd",
+        "million cubic feet per day",
+        "এমএমসিএফডি"
+      ],
+      "en": "Million cubic feet per day: a daily flow rate of gas. Because it is a rate, the figure for a period is the average of the daily values, never their sum.",
+      "bn": "দৈনিক মিলিয়ন ঘনফুট (Million cubic feet per day): গ্যাসের দৈনিক প্রবাহের হার। এটি একটি হার, তাই কোনো সময়কালের মান হলো দৈনিক মানগুলোর গড়, যোগফল নয়।"
+    },
+    {
+      "id": "mmcf",
+      "name_en": "MMCF",
+      "name_bn": "এমএমসিএফ",
+      "aliases": [
+        "mmcf",
+        "million cubic feet",
+        "এমএমসিএফ"
+      ],
+      "en": "Million cubic feet: a volume of gas. A daily rate in MMCFD multiplied by the number of days gives the volume in MMCF.",
+      "bn": "মিলিয়ন ঘনফুট (Million cubic feet): গ্যাসের পরিমাণ (আয়তন)। MMCFD-এর দৈনিক হারকে দিনের সংখ্যা দিয়ে গুণ করলে MMCF-এ পরিমাণ পাওয়া যায়।"
+    },
+    {
+      "id": "condensate",
+      "name_en": "Condensate",
+      "name_bn": "কনডেনসেট",
+      "aliases": [
+        "condensate",
+        "gas condensate",
+        "কনডেনসেট"
+      ],
+      "figure": true,
+      "en": "A light liquid hydrocarbon that comes out of a gas well together with the gas. It is reported as a quantity in barrels (BBL).",
+      "bn": "গ্যাস কূপ থেকে গ্যাসের সাথে উঠে আসা হালকা তরল হাইড্রোকার্বন। এটি ব্যারেল (BBL) এককে পরিমাণ হিসেবে নথিভুক্ত হয়।"
+    },
+    {
+      "id": "gas_supply",
+      "name_en": "Natural gas supply",
+      "name_bn": "প্রাকৃতিক গ্যাস সরবরাহ",
+      "aliases": [
+        "natural gas supply",
+        "gas supply",
+        "gas production",
+        "গ্যাস সরবরাহ",
+        "গ্যাস উৎপাদন"
+      ],
+      "figure": true,
+      "en": "The gas entering the national system each day: gas produced by the fields in Bangladesh (NOC and IOC) plus imported LNG. Reported in MMCFD from the daily production report.",
+      "bn": "প্রতিদিন জাতীয় ব্যবস্থায় আসা গ্যাস: বাংলাদেশের গ্যাসক্ষেত্রগুলোর উৎপাদন (NOC ও IOC) এবং আমদানি করা LNG। দৈনিক উৎপাদন রিপোর্ট থেকে MMCFD এককে জানানো হয়।"
+    },
+    {
+      "id": "gas_distribution",
+      "name_en": "Gas distribution",
+      "name_bn": "গ্যাস বিতরণ",
+      "aliases": [
+        "gas distribution",
+        "distribution",
+        "গ্যাস বিতরণ",
+        "বিতরণ"
+      ],
+      "figure": true,
+      "en": "The gas delivered by the distribution companies to consumer sectors. The daily report has three sector groups (Power, Fertilizer, Other) in MMCFD; the monthly data has all nine sectors in MMCF.",
+      "bn": "বিতরণ কোম্পানিগুলো ভোক্তা খাতে যে গ্যাস সরবরাহ করে। দৈনিক রিপোর্টে তিনটি খাত-গোষ্ঠী (Power, Fertilizer, Other) MMCFD এককে থাকে; মাসিক তথ্যে নয়টি খাতই MMCF এককে থাকে।"
+    },
+    {
+      "id": "gas_transmission",
+      "name_en": "Gas transmission",
+      "name_bn": "গ্যাস সঞ্চালন",
+      "aliases": [
+        "gas transmission",
+        "transmission",
+        "গ্যাস সঞ্চালন",
+        "সঞ্চালন"
+      ],
+      "figure": true,
+      "en": "The gas carried through the high-pressure pipeline network from the sources to the distribution companies, as reported daily by the transmission company in MMCFD.",
+      "bn": "উৎস থেকে বিতরণ কোম্পানি পর্যন্ত উচ্চচাপ পাইপলাইন নেটওয়ার্কে পরিবাহিত গ্যাস; সঞ্চালন কোম্পানি প্রতিদিন MMCFD এককে এটি জানায়।"
+    },
+    {
+      "id": "closing_stock",
+      "name_en": "Closing stock",
+      "name_bn": "সমাপনী মজুত",
+      "aliases": [
+        "closing stock",
+        "present stock",
+        "সমাপনী মজুত"
+      ],
+      "en": "The quantity of a petroleum product held at the end of a day. Stock is a snapshot, so the figure for a period is the stock on its last reported day; it is never summed or averaged across days.",
+      "bn": "দিনের শেষে কোনো জ্বালানি পণ্যের মজুত পরিমাণ। মজুত একটি নির্দিষ্ট সময়ের অবস্থা, তাই কোনো সময়কালের মান হলো তার শেষ রিপোর্ট করা দিনের মজুত; এটি কখনো দিন জুড়ে যোগ বা গড় করা হয় না।"
+    },
+    {
+      "id": "mt",
+      "name_en": "MT",
+      "name_bn": "মেট্রিক টন",
+      "aliases": [
+        "mt",
+        "metric ton",
+        "metric tons",
+        "metric tonne",
+        "মেট্রিক টন"
+      ],
+      "en": "Metric ton (1,000 kilograms): the unit used here for petroleum stock and sales and for coal production.",
+      "bn": "মেট্রিক টন (১,০০০ কিলোগ্রাম): এখানে জ্বালানি তেলের মজুত ও বিক্রি এবং কয়লা উৎপাদনের একক।"
+    },
+    {
+      "id": "bbl",
+      "name_en": "BBL",
+      "name_bn": "ব্যারেল",
+      "aliases": [
+        "bbl",
+        "barrel",
+        "barrels",
+        "ব্যারেল"
+      ],
+      "en": "Barrel: the unit used here for condensate production.",
+      "bn": "ব্যারেল: এখানে কনডেনসেট উৎপাদনের একক।"
+    }
+  ]
+}
