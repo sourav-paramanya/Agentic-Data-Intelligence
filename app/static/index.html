@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Data Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/dompurify.min.js"></script>
+  <style>
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --user-bg: #2563eb;
+      --user-text: #ffffff;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --chart-grid: rgba(148, 163, 184, 0.2);
+      --chart-tick: #64748b;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --user-bg: #2563eb;
+      --user-text: #ffffff;
+      --code-bg: #070a10;
+      --code-text: #e2e8f0;
+      --green: #22c55e;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --chart-grid: rgba(148, 163, 184, 0.14);
+      --chart-tick: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+
+    /* Minimal Top Header */
+    header {
+      height: 56px;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .btn-header:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Chat Area */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 16px 28px;
+    }
+    .chat-container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Simple Empty State */
+    .empty-state {
+      margin: 14vh auto 0;
+      text-align: center;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Messages */
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: fadeUp 0.16s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+    .user-bubble {
+      max-width: 78%;
+      background: var(--user-bg);
+      color: var(--user-text);
+      padding: 10px 15px;
+      border-radius: 16px 16px 4px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: var(--shadow-sm);
+    }
+    .ai-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ai-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Status Pill */
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    .status-line.done .status-dot {
+      animation: none;
+      background: var(--green);
+    }
+    .status-line.err {
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+    .status-line.err .status-dot {
+      animation: none;
+      background: var(--red);
+    }
+
+    /* Markdown Formatting */
+    .markdown-body {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .markdown-body > *:first-child { margin-top: 0; }
+    .markdown-body > *:last-child { margin-bottom: 0; }
+    .markdown-body p { margin: 0 0 12px; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      margin: 18px 0 8px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .markdown-body h1 { font-size: 1.28em; }
+    .markdown-body h2 { font-size: 1.15em; }
+    .markdown-body h3 { font-size: 1.05em; }
+    .markdown-body ul, .markdown-body ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+    .markdown-body li { margin-bottom: 4px; }
+    .markdown-body blockquote {
+      margin: 12px 0;
+      padding: 8px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+    }
+    .markdown-body code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-2);
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .code-wrap {
+      margin: 12px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid var(--border-strong);
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .code-copy {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .code-copy:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .code-wrap pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--code-text);
+    }
+    .code-wrap pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .table-outer {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .markdown-body th, .markdown-body td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .markdown-body th {
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+    .markdown-body tr:last-child td { border-bottom: none; }
+
+    .streaming-cursor::after {
+      content: "▍";
+      display: inline-block;
+      color: var(--accent);
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Visuals */
+    .visual-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .visual-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 280px;
+    }
+    .data-table-scroll {
+      overflow-x: auto;
+      max-height: 320px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    table.data-table th, table.data-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-table th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Citations */
+    .citations-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .citation-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .citation-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Composer */
+    .composer-wrap {
+      padding: 10px 16px 16px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .composer-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 10px 8px 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.15s;
+    }
+    .composer-box:focus-within {
+      border-color: var(--accent);
+    }
+    .composer-box textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      resize: none;
+      min-height: 24px;
+      max-height: 150px;
+      padding: 6px 0;
+      outline: none;
+    }
+    .composer-box textarea::placeholder { color: var(--text-muted); }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .send-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stop-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Citation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 16px;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <span>Agentic Data Intelligence</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="newChatBtn" title="Start a new conversation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          New Chat
+        </button>
+        <button class="btn-header btn-icon" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-scroll" id="chatScroll">
+      <div class="chat-container" id="chatContainer">
+        <div class="empty-state" id="emptyState">
+          <h1>How can I help you today?</h1>
+          <p>Ask questions about your data, metrics, or documents.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer-box">
+        <textarea id="promptInput" rows="1" placeholder="Ask a question..."></textarea>
+        <button class="stop-btn" id="stopBtn" type="button">Stop</button>
+        <button class="send-btn" id="sendBtn" type="button" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citation Modal -->
+  <div class="modal-backdrop" id="citationModal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <span id="citationTitle">Source</span>
+        <button class="btn-header btn-icon" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="citationBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const API_BASE = (
+        urlParams.get("api") ||
+        (window.location.protocol.startsWith("http") ? window.location.origin : "http://localhost:8080")
+      ).replace(/\/+$/, "");
+
+      const chatScroll = $("chatScroll");
+      const chatContainer = $("chatContainer");
+      const promptInput = $("promptInput");
+      const sendBtn = $("sendBtn");
+      const stopBtn = $("stopBtn");
+      const citationModal = $("citationModal");
+      const citationTitle = $("citationTitle");
+      const citationBody = $("citationBody");
+
+      let threadId = newThreadId();
+      let isStreaming = false;
+      let activeAbort = null;
+      let userScrolledUp = false;
+
+      function newThreadId() {
+        return "thr_" + Math.random().toString(36).slice(2, 10);
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("adi_theme_v1", theme);
+        $("iconSun").style.display = theme === "dark" ? "block" : "none";
+        $("iconMoon").style.display = theme === "dark" ? "none" : "block";
+      }
+      const initTheme = localStorage.getItem("adi_theme_v1") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(initTheme);
+      $("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // Markdown
+      if (typeof marked !== "undefined") {
+        marked.setOptions({ breaks: true, gfm: true });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMarkdown(text) {
+        if (!text) return "";
+        let html = typeof marked !== "undefined"
+          ? marked.parse(text)
+          : escapeHtml(text).replace(/\n/g, "<br>");
+        if (typeof DOMPurify !== "undefined") {
+          html = DOMPurify.sanitize(html);
+        }
+        return html;
+      }
+
+      function enhanceFormattedOutput(container) {
+        // Wrap tables for horizontal scrolling on small screens
+        container.querySelectorAll("table").forEach((table) => {
+          if (table.parentElement?.classList.contains("table-outer")) return;
+          const wrap = document.createElement("div");
+          wrap.className = "table-outer";
+          table.parentNode.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        });
+
+        // Wrap code blocks with header & copy button
+        container.querySelectorAll("pre").forEach((pre) => {
+          if (pre.parentElement?.classList.contains("code-wrap")) return;
+          const codeEl = pre.querySelector("code");
+          const langClass = Array.from(codeEl?.classList || []).find((c) => c.startsWith("language-"));
+          const lang = langClass ? langClass.replace("language-", "") : "code";
+
+          const wrap = document.createElement("div");
+          wrap.className = "code-wrap";
+
+          const head = document.createElement("div");
+          head.className = "code-head";
+          head.innerHTML = `<span>${escapeHtml(lang)}</span>`;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.className = "code-copy";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(pre.textContent || "");
+              copyBtn.textContent = "Copied!";
+              setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+            } catch {}
+          });
+          head.appendChild(copyBtn);
+
+          pre.parentNode.insertBefore(wrap, pre);
+          wrap.appendChild(head);
+          wrap.appendChild(pre);
+        });
+      }
+
+      // Smart Auto-Scroll
+      chatScroll.addEventListener("scroll", () => {
+        const dist = chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight;
+        userScrolledUp = dist > 80;
+      });
+      function scrollToBottom(force = false) {
+        if (force || !userScrolledUp) {
+          chatScroll.scrollTop = chatScroll.scrollHeight;
+        }
+      }
+
+      // Visual Renderer
+      function renderVisual(container, visual) {
+        if (!visual || visual.type === "none") return;
+
+        const card = document.createElement("div");
+        card.className = "visual-card";
+
+        const title = document.createElement("div");
+        title.className = "visual-title";
+        title.textContent = visual.title || "Visualization";
+        card.appendChild(title);
+
+        const data = Array.isArray(visual.data) ? visual.data : [];
+        const cfg = visual.config || {};
+
+        if (visual.type === "kpi_card") {
+          const row = data[0] || {};
+          const valKey = cfg.value_col || (Array.isArray(cfg.y_cols) && cfg.y_cols[0]) || Object.keys(row)[0];
+          const rawVal = row[valKey];
+          const formatted = typeof rawVal === "number" ? rawVal.toLocaleString() : (rawVal ?? "-");
+          const kpi = document.createElement("div");
+          kpi.innerHTML = `
+            <div class="kpi-value">${escapeHtml(formatted)}</div>
+            <div class="kpi-label">${escapeHtml(cfg.label || valKey || "")}</div>
+          `;
+          card.appendChild(kpi);
+        } else if (visual.type === "table" || typeof Chart === "undefined") {
+          const wrap = document.createElement("div");
+          wrap.className = "data-table-scroll";
+          const table = document.createElement("table");
+          table.className = "data-table";
+          if (data.length > 0) {
+            const cols = Object.keys(data[0]);
+            table.innerHTML = `
+              <thead><tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead>
+              <tbody>${data.slice(0, 100).map((r) => `<tr>${cols.map((c) => `<td>${escapeHtml(r[c] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody>
+            `;
+          } else {
+            table.innerHTML = "<tbody><tr><td>No data</td></tr></tbody>";
+          }
+          wrap.appendChild(table);
+          card.appendChild(wrap);
+        } else {
+          const box = document.createElement("div");
+          box.className = "chart-box";
+          const canvas = document.createElement("canvas");
+          box.appendChild(canvas);
+          card.appendChild(box);
+
+          const keys = data.length > 0 ? Object.keys(data[0]) : [];
+          const xCol = cfg.x_col || keys[0];
+          const yCols = Array.isArray(cfg.y_cols) && cfg.y_cols.length ? cfg.y_cols : keys.slice(1);
+          const typeMap = {
+            line_chart: "line",
+            bar_chart: "bar",
+            donut_chart: "doughnut",
+            scatter_plot: "scatter",
+          };
+          const chartType = typeMap[visual.type] || "bar";
+          const labels = data.map((r) => r[xCol]);
+
+          const palette = ["#2563eb", "#7c3aed", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444"];
+          const tickColor = getComputedStyle(document.documentElement).getPropertyValue("--chart-tick").trim() || "#64748b";
+          const gridColor = getComputedStyle(document.documentElement).getPropertyValue("--chart-grid").trim() || "rgba(148,163,184,0.2)";
+
+          const datasets = chartType === "scatter"
+            ? yCols.map((yc, i) => ({
+                label: yc,
+                data: data.map((r) => ({ x: Number(r[xCol]), y: Number(r[yc]) })),
+                backgroundColor: palette[i % palette.length],
+              }))
+            : yCols.map((yc, i) => ({
+                label: yc,
+                data: data.map((r) => Number(r[yc])),
+                backgroundColor: chartType === "doughnut" ? palette : palette[i % palette.length] + (chartType === "line" ? "22" : "cc"),
+                borderColor: chartType === "doughnut" ? "transparent" : palette[i % palette.length],
+                borderWidth: chartType === "line" ? 2.5 : 1,
+                tension: 0.3,
+                fill: chartType === "line",
+              }));
+
+          new Chart(canvas.getContext("2d"), {
+            type: chartType,
+            data: { labels, datasets },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { labels: { color: tickColor, font: { family: "Inter, sans-serif", size: 12 } } }
+              },
+              scales: chartType === "doughnut" ? {} : {
+                x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+                y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+              }
+            }
+          });
+        }
+
+        container.appendChild(card);
+      }
+
+      // Citations
+      function renderCitations(container, citations) {
+        if (!citations || !citations.length) return;
+        container.innerHTML = "";
+        const list = document.createElement("div");
+        list.className = "citations-list";
+
+        citations.forEach((c) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "citation-chip";
+          chip.textContent = `${c.doc_name || c.doc_id} (p.${c.page_number ?? "?"})`;
+          chip.addEventListener("click", () => {
+            citationTitle.textContent = `${c.doc_name || c.doc_id} — Page ${c.page_number ?? "?"}`;
+            citationBody.textContent = c.snippet || "No excerpt available.";
+            citationModal.classList.add("open");
+          });
+          list.appendChild(chip);
+        });
+        container.appendChild(list);
+      }
+
+      $("closeModalBtn").addEventListener("click", () => citationModal.classList.remove("open"));
+      citationModal.addEventListener("click", (e) => {
+        if (e.target === citationModal) citationModal.classList.remove("open");
+      });
+
+      // Send & Stream
+      async function sendMessage() {
+        const message = promptInput.value.trim();
+        if (!message || isStreaming) return;
+
+        const emptyState = $("emptyState");
+        if (emptyState) emptyState.remove();
+
+        promptInput.value = "";
+        autoResize();
+        userScrolledUp = false;
+
+        // User bubble
+        const userRow = document.createElement("div");
+        userRow.className = "msg-row user";
+        const userBubble = document.createElement("div");
+        userBubble.className = "user-bubble";
+        userBubble.textContent = message;
+        userRow.appendChild(userBubble);
+        chatContainer.appendChild(userRow);
+
+        // Assistant bubble
+        const aiRow = document.createElement("div");
+        aiRow.className = "msg-row";
+        const avatar = document.createElement("div");
+        avatar.className = "ai-avatar";
+        avatar.textContent = "AI";
+
+        const aiBody = document.createElement("div");
+        aiBody.className = "ai-body";
+
+        const statusLine = document.createElement("div");
+        statusLine.className = "status-line";
+        statusLine.innerHTML = `<span class="status-dot"></span><span class="status-text">Thinking...</span>`;
+        const statusText = statusLine.querySelector(".status-text");
+
+        const contentEl = document.createElement("div");
+        contentEl.className = "markdown-body streaming-cursor";
+
+        const visualEl = document.createElement("div");
+        const citationsEl = document.createElement("div");
+
+        aiBody.append(statusLine, contentEl, visualEl, citationsEl);
+        aiRow.append(avatar, aiBody);
+        chatContainer.appendChild(aiRow);
+        scrollToBottom(true);
+
+        isStreaming = true;
+        sendBtn.disabled = true;
+        stopBtn.style.display = "inline-flex";
+        activeAbort = new AbortController();
+
+        const startTs = performance.now();
+        let rawText = "";
+        let hadError = false;
+        let renderQueued = false;
+
+        function queueRender() {
+          if (renderQueued) return;
+          renderQueued = true;
+          requestAnimationFrame(() => {
+            renderQueued = false;
+            contentEl.innerHTML = renderMarkdown(rawText);
+            scrollToBottom();
+          });
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/api/v1/chat/stream`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+            body: JSON.stringify({ thread_id: threadId, message }),
+            signal: activeAbort.signal,
+          });
+
+          if (!res.ok || !res.body) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let buffer = "";
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+
+            const frames = buffer.split(/\r?\n\r?\n/);
+            buffer = frames.pop() ?? "";
+
+            for (const frame of frames) {
+              if (!frame.trim()) continue;
+              let eventName = "message";
+              const dataLines = [];
+              for (const line of frame.split(/\r?\n/)) {
+                if (line.startsWith("event:")) eventName = line.slice(6).trim();
+                else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+              }
+              const rawData = dataLines.join("\n");
+              let parsed = rawData;
+              try { parsed = JSON.parse(rawData); } catch {}
+
+              if (eventName === "status") {
+                statusText.textContent = parsed.message || "Working...";
+              } else if (eventName === "token") {
+                rawText += parsed.chunk ?? rawData;
+                queueRender();
+              } else if (eventName === "visual") {
+                renderVisual(visualEl, parsed);
+                scrollToBottom();
+              } else if (eventName === "citation") {
+                renderCitations(citationsEl, parsed.citations || []);
+                scrollToBottom();
+              } else if (eventName === "error") {
+                hadError = true;
+                statusLine.className = "status-line err";
+                statusText.textContent = parsed.detail || parsed.message || "Something went wrong.";
+              } else if (eventName === "done") {
+                if (!hadError) {
+                  const sec = ((performance.now() - startTs) / 1000).toFixed(1);
+                  const u = parsed && parsed.usage;
+                  const tokText =
+                    u && u.total_tokens > 0
+                      ? ` · ${u.total_tokens.toLocaleString()} tokens (${u.input_tokens.toLocaleString()} in / ${u.output_tokens.toLocaleString()} out)`
+                      : "";
+                  statusLine.className = "status-line done";
+                  statusText.textContent = `Done in ${sec}s${tokText}`;
+                }
+              }
+            }
+          }
+        } catch (err) {
+          hadError = true;
+          statusLine.className = "status-line err";
+          statusText.textContent = err.name === "AbortError"
+            ? "Stopped"
+            : `Connection failed: ${err.message}`;
+        } finally {
+          contentEl.classList.remove("streaming-cursor");
+          contentEl.innerHTML = renderMarkdown(rawText);
+          enhanceFormattedOutput(contentEl);
+
+          if (!hadError && statusLine.className === "status-line") {
+            const sec = ((performance.now() - startTs) / 1000).toFixed(1);
+            statusLine.className = "status-line done";
+            statusText.textContent = `Done in ${sec}s`;
+          }
+
+          isStreaming = false;
+          sendBtn.disabled = false;
+          stopBtn.style.display = "none";
+          activeAbort = null;
+          scrollToBottom();
+        }
+      }
+
+      function autoResize() {
+        promptInput.style.height = "auto";
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 150) + "px";
+      }
+
+      promptInput.addEventListener("input", autoResize);
+      promptInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      sendBtn.addEventListener("click", sendMessage);
+      stopBtn.addEventListener("click", () => activeAbort?.abort());
+
+      $("newChatBtn").addEventListener("click", () => {
+        if (isStreaming) return;
+        threadId = newThreadId();
+        chatContainer.innerHTML = `
+          <div class="empty-state" id="emptyState">
+            <h1>How can I help you today?</h1>
+            <p>Ask questions about your data, metrics, or documents.</p>
+          </div>
+        `;
+        promptInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
